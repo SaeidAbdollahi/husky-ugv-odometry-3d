@@ -7,7 +7,7 @@ This project documents my work with 3D LiDAR odometry, from acquiring point-clou
 I began with sensor integration in ROS 2, then explored DLIO, KISS-ICP, and Point-LIO using recorded robot data and a handheld LiDAR. Building on that experience, I tested FAST-LIO2 on a simulated Clearpath Husky UGV driving across uneven terrain. The final stage was a quantitative evaluation against Gazebo ground truth, using stationary and driving scenarios.
 
 <p align="center">
-  <img src="docs/images/fast_lio2_map.webp" alt="3D point-cloud map of the simulated quarry terrain" width="80%">
+  <img src="docs/images/fast_lio2_map.png" alt="3D point-cloud map of the simulated quarry terrain" width="80%">
 </p>
 <p align="center"><em>3D point-cloud map produced during the FAST-LIO2 Husky simulation.</em></p>
 
@@ -37,7 +37,7 @@ My first step was to bring up the Unitree L1 LiDAR in ROS 2 and verify that the 
 This initial work matters because an odometry algorithm can produce a trajectory even when the underlying input is poorly configured. For LiDAR-inertial methods in particular, sensor extrinsics and the relative timing of LiDAR and IMU measurements need attention before the trajectory can be interpreted with confidence.
 
 <p align="center">
-  <img src="docs/images/sensor_integration_unitree_l1.webp" alt="Unitree L1 sensor setup and ROS 2 point-cloud visualization in the laboratory" width="75%">
+  <img src="docs/images/sensor_integration_unitree_l1.png" alt="Unitree L1 sensor setup and ROS 2 point-cloud visualization in the laboratory" width="75%">
 </p>
 <p align="center"><em>Unitree L1 sensor setup, ROS 2 data acquisition, and point-cloud visualization in the laboratory.</em></p>
 
@@ -50,7 +50,7 @@ Once I had a better understanding of the sensor data, I used recorded measuremen
 DLIO combines IMU-based motion estimation with scan registration. Its motion-compensation approach is intended to reduce distortion introduced while a LiDAR scan is being collected. I used the recorded Hound data to inspect the registered point clouds, the resulting map, and the estimated trajectory.
 
 <p align="center">
-  <img src="docs/images/dlio_hound_vlp16.webp" alt="DLIO odometry and map visualization with recorded Hound VLP-16 data" width="75%">
+  <img src="docs/images/dlio_hound_vlp16.png" alt="DLIO odometry and map visualization with recorded Hound VLP-16 data" width="75%">
 </p>
 <p align="center"><em>DLIO odometry and point-cloud registration using recorded Hound data from a Velodyne VLP-16.</em></p>
 
@@ -61,7 +61,7 @@ I then tested KISS-ICP on recorded data from the same platform. Unlike DLIO, KIS
 This provided a useful contrast with the LiDAR-inertial approach because it allowed me to examine a registration pipeline that does not require IMU input. The output shows the estimated motion and the accumulated local point-cloud map.
 
 <p align="center">
-  <img src="docs/images/kiss_icp_hound_vlp16.webp" alt="KISS-ICP LiDAR-only odometry with recorded Hound VLP-16 data" width="75%">
+  <img src="docs/images/kiss_icp_hound_vlp16.png" alt="KISS-ICP LiDAR-only odometry with recorded Hound VLP-16 data" width="75%">
 </p>
 <p align="center"><em>KISS-ICP trajectory and point-cloud map from recorded Hound VLP-16 measurements.</em></p>
 
@@ -72,7 +72,7 @@ In a separate laboratory experiment, I tested Point-LIO using a handheld Unitree
 Point-LIO processes LiDAR measurements at the point level and incorporates IMU information for high-bandwidth state estimation. In this experiment, I focused on obtaining valid sensor data, configuring the pipeline for the L1, and observing the estimated motion and registered point clouds in RViz.
 
 <p align="center">
-  <img src="docs/images/point_lio_unitree_l1.webp" alt="Point-LIO running with a handheld Unitree L1 in the laboratory" width="75%">
+  <img src="docs/images/point_lio_unitree_l1.png" alt="Point-LIO running with a handheld Unitree L1 in the laboratory" width="75%">
 </p>
 <p align="center"><em>Point-LIO with the handheld Unitree L1, showing live sensor data and registered point clouds.</em></p>
 
@@ -83,7 +83,7 @@ The next step was to move from observing odometry on real sensor data to evaluat
 I selected FAST-LIO2 for this stage and ran it with a simulated Clearpath Husky on unstructured terrain. The environment includes changes in elevation and direction, allowing me to inspect the estimated 6-DoF motion while the robot drives and the point-cloud map develops. The purpose of this stage was to test one chosen pipeline under controlled conditions, rather than to rank all four algorithms.
 
 <p align="center">
-  <img src="docs/images/fastlio2_husky.webp" alt="Husky UGV simulation with FAST-LIO2 odometry and point-cloud mapping" width="75%">
+  <img src="docs/images/fastlio2_husky.png" alt="Husky UGV simulation with FAST-LIO2 odometry and point-cloud mapping" width="75%">
 </p>
 <p align="center"><em>FAST-LIO2 operating on the simulated Husky in uneven terrain.</em></p>
 
@@ -134,7 +134,7 @@ The main metric is **Absolute Pose Error (APE)**, reported as root mean square e
 The T02 trajectory remains close to the ground-truth path throughout the drive. The position error is not constant, however: it increases in some parts of the route and reaches roughly half a metre before decreasing again. This is visible in the origin-aligned APE plot, where the trajectory is colored by translation error.
 
 <p align="center">
-  <img src="docs/images/t02_position_ape_map.webp" alt="T02 trajectory colored by translation absolute pose error" width="65%">
+  <img src="docs/images/t02_position_ape_map.png" alt="T02 trajectory colored by translation absolute pose error" width="65%">
 </p>
 <p align="center"><em>T02 trajectory colored by translation APE, after initial-pose alignment.</em></p>
 
@@ -143,7 +143,7 @@ The T02 trajectory remains close to the ground-truth path throughout the drive. 
 Separating the translation error into X, Y, and Z components reveals that the vertical component is the largest contributor for much of the drive. The Z error increases through the middle of the route and then decreases toward the end. This is useful information for an uneven-terrain application because vertical accuracy matters when the pose estimate is later used with 3D terrain representations.
 
 <p align="center">
-  <img src="docs/images/t02_position_components.webp" alt="T02 X Y and Z position error components" width="85%">
+  <img src="docs/images/t02_position_components.png" alt="T02 X Y and Z position error components" width="85%">
 </p>
 <p align="center"><em>T02 position error components. The vertical error is especially noticeable in the middle of the route.</em></p>
 
@@ -152,7 +152,7 @@ Separating the translation error into X, Y, and Z components reveals that the ve
 The orientation plot shows variation in roll, pitch, and yaw error along the route. Roll and pitch generally show larger excursions than yaw, with some peaks approaching a few tenths of a degree. Reporting these components separately is more informative than a single orientation RMSE when evaluating motion over uneven ground.
 
 <p align="center">
-  <img src="docs/images/t02_orientation_components.webp" alt="T02 roll pitch and yaw error components" width="85%">
+  <img src="docs/images/t02_orientation_components.png" alt="T02 roll pitch and yaw error components" width="85%">
 </p>
 <p align="center"><em>T02 relative orientation error components for roll, pitch, and yaw.</em></p>
 
@@ -163,7 +163,7 @@ In the stationary test, the estimated position ends about **1.6 cm** away from t
 For T02, the translation APE RMSE is **0.301 m** over a ground-truth travel distance of **862.4 m**. The final position error is smaller than the RMSE because the trajectory error changes over time; a small endpoint error does not mean that the entire path was equally accurate. The approximate **0.09%** relative translational drift describes the evaluated 100 m segments of this run. Since these segments overlap, it should not be treated as a statistic from independent trials.
 
 <p align="center">
-  <img src="docs/images/fastlio2_quarry_map.webp" alt="Height-colored accumulated FAST-LIO2 point-cloud map of the simulated quarry" width="80%">
+  <img src="docs/images/fastlio2_quarry_map.png" alt="Height-colored accumulated FAST-LIO2 point-cloud map of the simulated quarry" width="80%">
 </p>
 <p align="center"><em>Accumulated 3D point-cloud map from the driving scenario. It shows reconstructed geometry, not a completed traversability map.</em></p>
 
