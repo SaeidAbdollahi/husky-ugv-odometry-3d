@@ -11,6 +11,30 @@ I began with sensor integration in ROS 2, then explored DLIO, KISS-ICP, and Poin
 </p>
 <p align="center"><em>3D point-cloud map produced during the FAST-LIO2 Husky simulation.</em></p>
 
+## Table of Contents
+
+- [Why 3D Odometry?](#why-3d-odometry)
+- [Odometry Algorithms Explored](#odometry-algorithms-explored)
+- [Sensor Setup and Point-Cloud Acquisition](#sensor-setup-and-point-cloud-acquisition)
+- [Experiments with Recorded Robot Data](#experiments-with-recorded-robot-data)
+  - [DLIO with the Hound Dataset](#dlio-with-the-hound-dataset)
+  - [KISS-ICP with the Hound Dataset](#kiss-icp-with-the-hound-dataset)
+- [Point-LIO with a Handheld Unitree L1](#point-lio-with-a-handheld-unitree-l1)
+- [From Sensor Experiments to Husky Simulation](#from-sensor-experiments-to-husky-simulation)
+- [Husky Simulation Setup](#husky-simulation-setup)
+- [Benchmark Scenarios](#benchmark-scenarios)
+- [Evaluation Method](#evaluation-method)
+- [Benchmark Results](#benchmark-results)
+  - [Trajectory Accuracy](#trajectory-accuracy)
+  - [Position Error by Axis](#position-error-by-axis)
+  - [Orientation Error by Axis](#orientation-error-by-axis)
+- [Limitations and Next Steps](#limitations-and-next-steps)
+- [Conclusion](#conclusion)
+- [References](#references)
+- [About the Author](#about-the-author)
+- [License](#license)
+
+
 ## Why 3D Odometry?
 
 Planar odometry estimates a robot's position and heading in two dimensions, which is often sufficient for navigation on approximately flat ground. On uneven terrain, however, the robot also changes height, roll, and pitch. Describing this motion requires a six-degree-of-freedom (6-DoF) pose, consisting of three position coordinates and three orientation degrees of freedom.
